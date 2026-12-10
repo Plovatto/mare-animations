@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in the library is broken or renders wrong.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a problem. Security issues must be reported through the [security policy](https://github.com/Plovatto/mare-animations/security/policy) instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal snippet or a link to a reproduction helps a lot.
+      placeholder: |
+        1. Create a background with the aurora style
+        2. Resize the container
+        3. Observe the canvas
+    validations:
+      required: true
+  - type: dropdown
+    id: style
+    attributes:
+      label: Style
+      options:
+        - silk
+        - mesh gradient
+        - aurora
+        - liquid
+        - lines
+        - blobs
+        - All or not style-specific
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, GPU and device
+      placeholder: Chrome 131 on Windows 11, integrated GPU
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots, recordings or console output
+      description: Optional. Drag files here to attach them.
