@@ -88,6 +88,17 @@ let lang: Lang = initialLang()
 let activePreset: PresetName | null = 'silk'
 let stopTour: (() => void) | null = null
 
+const COPIED_FEEDBACK_MS = 1400
+
+function copyOnClick(source: string, trigger: string): void {
+  const control = $(trigger)
+  control.addEventListener('click', async () => {
+    await navigator.clipboard.writeText($(source).textContent ?? '')
+    control.textContent = translate(lang, 'copied')
+    window.setTimeout(() => (control.textContent = translate(lang, 'copy')), COPIED_FEEDBACK_MS)
+  })
+}
+
 function button(label: string, className: string, onClick: () => void): HTMLButtonElement {
   const node = document.createElement('button')
   node.type = 'button'
@@ -281,12 +292,8 @@ function wire(): void {
   })
   $('#lang').addEventListener('click', () => setLang(lang === 'pt' ? 'en' : 'pt'))
   $('#random').addEventListener('click', randomPalette)
-  $('#copy').addEventListener('click', async () => {
-    await navigator.clipboard.writeText($('#code').textContent ?? '')
-    const copy = $('#copy')
-    copy.textContent = translate(lang, 'copied')
-    window.setTimeout(() => (copy.textContent = translate(lang, 'copy')), 1400)
-  })
+  copyOnClick('#code', '#copy')
+  copyOnClick('#install-command', '#copy-install')
   $('#snapshot').addEventListener('click', async () => {
     const blob = await mare.snapshot()
     if (!blob) return
