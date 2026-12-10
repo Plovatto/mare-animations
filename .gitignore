@@ -1,0 +1,17 @@
+logs
+*.log
+npm-debug.log*
+
+node_modules
+dist
+dist-demo
+coverage
+
+.env
+*.local
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?
