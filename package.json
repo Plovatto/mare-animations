@@ -1,6 +1,6 @@
 {
   "name": "@plovatto/mare-animations",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Animated WebGL backgrounds: silk, mesh gradient, aurora, liquid metal, flowing lines, lava blobs, waves, dunes, flow fields and ribbons. Zero dependencies.",
   "type": "module",
   "license": "MIT",
