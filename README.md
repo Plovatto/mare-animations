@@ -1,94 +1,110 @@
 # Maré
 
-Fundos animados em WebGL: seda 3D, mesh gradient e aurora. Um arquivo ES module, zero dependências, cerca de 9 KB com gzip.
+Animated WebGL backgrounds: 3D silk, mesh gradient, aurora, liquid metal, flowing lines, lava blobs, layered waves, terrain dunes, flow fields and ribbons. Zero dependencies, typed, with a vanilla API, a web component and a React component.
 
-## Uso
+**[Live demo](https://plovatto.github.io/mare-animations/)**
+
+## Install
+
+```bash
+npm install @plovatto/mare-animations
+```
+
+## Usage
 
 ```html
-<canvas id="bg" style="position:fixed; inset:0; width:100%; height:100%; z-index:-1"></canvas>
+<canvas id="bg" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1"></canvas>
 
 <script type="module">
-  import { Mare } from './mare.js'
+  import { Mare } from '@plovatto/mare-animations'
 
-  const bg = new Mare('#bg', { preset: 'seda' })
+  const bg = new Mare('#bg', { preset: 'silk' })
 
-  // transição suave (cores interpoladas em OKLab)
   bg.set({ colors: ['#0a3d91', '#4dd0e1', '#d6fbff'] })
   bg.preset('aurora', { duration: 2000 })
-
-  // ao desmontar (React/Vue)
-  bg.destroy()
 </script>
 ```
+
+Call `bg.destroy()` when the element leaves the page. Color changes are interpolated in OKLab, and changing `speed` never makes the animation jump.
+
+### Web component
+
+```html
+<script type="module">
+  import '@plovatto/mare-animations/element'
+</script>
+
+<mare-gradient preset="nightfall" style="height: 100vh"></mare-gradient>
+```
+
+Every option is also an attribute in kebab-case (`pointer-strength="0.8"`). The style name is the `effect` attribute, and the instance is available as `element.mare`.
 
 ### React
 
 ```jsx
-import { useEffect, useRef } from 'react'
-import { Mare } from './mare.js'
+import { MareGradient } from '@plovatto/mare-animations/react'
 
-export function Fundo(props) {
-  const ref = useRef(null)
-  const inst = useRef(null)
-  useEffect(() => {
-    inst.current = new Mare(ref.current, props)
-    return () => inst.current.destroy()
-  }, [])
-  useEffect(() => {
-    inst.current?.set(props)
-  }, [JSON.stringify(props)])
-  return (
-    <canvas
-      ref={ref}
-      style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', zIndex: -1 }}
-    />
-  )
+export function Hero() {
+  return <MareGradient preset="ocean" effect="silk" style={{ height: '100vh' }} />
 }
 ```
 
-## Opções
+The component accepts every option as a prop, takes the style name as `effect` (`style` is the CSS prop), applies prop changes with a transition and exposes the `Mare` instance through `ref`. It needs React 19.
 
-| Opção                      | Padrão      | Descrição                                                                   |
-| -------------------------- | ----------- | --------------------------------------------------------------------------- |
-| `preset`                   | —           | `seda`, `oceano`, `aurora`, `crepusculo`, `pastel`, `neon`, `menta`, `lava` |
-| `style`                    | `"silk"`    | `silk`, `mesh` ou `aurora`                                                  |
-| `colors`                   | 5 cores     | 1 a 6 cores hex                                                             |
-| `background`               | `"#14061f"` | cor de fundo (névoa, vinheta, céu da aurora)                                |
-| `speed`                    | `1`         | velocidade (mudar não causa salto)                                          |
-| `scale`                    | `1`         | tamanho do padrão                                                           |
-| `amplitude`                | `1`         | profundidade das dobras                                                     |
-| `warp`                     | `1`         | torção do campo (fluidez)                                                   |
-| `sheen`                    | `0.6`       | brilho de cetim                                                             |
-| `tilt`                     | `0.3`       | perspectiva 3D (0–0.75)                                                     |
-| `grain`                    | `0.3`       | granulado                                                                   |
-| `vignette`                 | `0.25`      | vinheta                                                                     |
-| `mouse`                    | `0.6`       | força da lente do cursor (0 desliga)                                        |
-| `saturation`, `brightness` | `1`         | ajustes finais                                                              |
-| `parallax`                 | `0`         | deslocamento com o scroll                                                   |
-| `seed`                     | `0`         | muda a composição                                                           |
-| `resolution`               | `1`         | multiplicador do devicePixelRatio (limite 2)                                |
-| `adaptive`                 | `true`      | reduz a resolução interna para manter 60fps                                 |
-| `transition`               | `1200`      | duração padrão de `set()` em ms                                             |
-| `reducedMotion`            | `"respect"` | anima a 15% para quem pede menos movimento                                  |
+## Options
 
-## Métodos
+| Option                                                 | Default              | Description                                                                               |
+| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------- |
+| `preset`                                               | none                 | One of the presets below                                                                  |
+| `style`                                                | `'silk'`             | `silk`, `mesh`, `aurora`, `liquid`, `lines`, `blobs`, `waves`, `dunes`, `flow`, `ribbons` |
+| `colors`                                               | 5 colors             | 1 to 6 hex colors, or one hex color to build a palette from                               |
+| `harmony`                                              | none                 | Palette built from a single color: `analogous`, `complementary`, `triadic`, `monochrome`  |
+| `background`                                           | `'#14061f'`          | Background color (fog, vignette, intro fade)                                              |
+| `speed`                                                | `1`                  | Overall speed                                                                             |
+| `flowSpeed`, `waveSpeed`, `colorSpeed`                 | `1`, `1`, `0`        | Speed of the shape, the waves and the color cycling                                       |
+| `drift`, `direction`                                   | `0`, `0`             | Constant drift and its angle in degrees                                                   |
+| `scale`                                                | `1`                  | Pattern size                                                                              |
+| `amplitude`                                            | `1`                  | Depth of the folds                                                                        |
+| `warp`                                                 | `1`                  | Field distortion                                                                          |
+| `sheen`, `lightAngle`                                  | `0.6`, `125`         | Highlight strength and light direction in degrees                                         |
+| `tilt`                                                 | `0.3`                | 3D perspective (0 to 0.75)                                                                |
+| `grain`, `vignette`                                    | `0.22`               | Film grain and vignette                                                                   |
+| `saturation`, `brightness`                             | `1`                  | Final adjustments                                                                         |
+| `pointer`                                              | `'lens'`             | Pointer effect: `lens`, `swirl`, `ripple`, `none`                                         |
+| `pointerStrength`, `pointerRadius`, `pointerSmoothing` | `0.6`, `0.35`, `0.5` | Pointer effect tuning                                                                     |
+| `ripples`                                              | `0.6`                | Strength of `splash()` ripples                                                            |
+| `parallax`, `scrollSpeed`                              | `0`                  | Scroll parallax and scroll-driven motion                                                  |
+| `seed`                                                 | `0`                  | Changes the composition                                                                   |
+| `quality`                                              | `'auto'`             | `auto` lowers the internal resolution to hold the frame rate; `low`, `medium`, `high`     |
+| `fps`                                                  | `0`                  | Frame rate cap (0 means the display rate)                                                 |
+| `resolution`, `maxPixelRatio`                          | `1`, `1.5`           | Device pixel ratio multiplier and cap                                                     |
+| `transition`, `easing`                                 | `1200`, `'smooth'`   | Default duration (ms) and easing of `set()`                                               |
+| `reducedMotion`                                        | `'respect'`          | Slows the animation down for people who ask for reduced motion                            |
+| `autoplay`                                             | `true`               | Starts playing as soon as it is created                                                   |
 
-`set(opções, { duration })` · `preset(nome, { duration })` · `play()` · `pause()` · `snapshot(tipo?)` → `Promise<Blob>` · `toJSON()` · `resize()` · `destroy()`
+Presets: `silk`, `ocean`, `aurora`, `dusk`, `pearl`, `pastel`, `neon`, `mint`, `lava`, `chrome`, `midnight`, `orchid`, `tide`, `nightfall`, `amber`, `dawn`, `breeze`, `lagoon`, `glow`.
 
-Também exporta `presets`, `defaults`, `hexToOklab` e `oklabToHex`.
+## Methods
 
-## Como funciona
+`set(options, { duration, easing })` · `preset(name, transition?)` · `cycle(items, { interval })` · `pulse(strength?)` · `splash(x?, y?, strength?)` · `play()` · `pause()` · `snapshot(type?)` → `Promise<Blob | null>` · `toJSON()` · `resize()` · `destroy()`
 
-- Um único triângulo cobre a tela e todo o desenho acontece no fragment shader. Sem malha, então não aparecem facetas.
-- Seda: campo de altura com ondas e ruído gradiente torcido (domain warping). A normal sai por diferenças finitas, com luz difusa, especular, fresnel e sombra nos vales.
-- Mesh: seis manchas móveis com peso gaussiano, misturadas em OKLab.
-- Aurora: duas camadas de cortinas com raios, cor que sobe pela cortina e estrelas.
-- Pausa fora da tela e em abas ocultas, trata a perda de contexto WebGL e aplica dithering contra banding.
+The package also exports `presets`, `defaults`, `easings`, `paletteFrom`, `hexToOklab` and `oklabToHex`.
 
-## Demo
+## How it works
+
+- Most styles draw everything in a fragment shader over a single triangle, so there are no facets.
+- `dunes` is a real displaced mesh: Perlin relief, simplex color layers and animated grain, framed from the canvas size in CSS pixels so it looks the same at any pixel ratio.
+- The animation pauses off screen and in hidden tabs, recovers from a lost WebGL context and dithers the output against banding.
+
+## Development
 
 ```bash
-npm run demo   # abre um servidor local
+npm install
+npm run dev
 ```
 
-Depois acesse `http://localhost:5173/demo/`. A demo importa `../mare.js`, então precisa de um servidor (módulos ES não carregam via `file://`).
+Then open `http://localhost:5173/demo/`. Checks: `npm run format:check`, `lint`, `typecheck`, `test`, `check:dead`, `check:dupes`, `check:arch` and `build`.
+
+## License
+
+MIT

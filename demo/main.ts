@@ -211,7 +211,7 @@ function codeFor(config: MareInput): string {
     }),
   )
   const body = JSON.stringify(changed, null, 2).replace(/"([a-zA-Z]+)":/g, '$1:')
-  return `import { Mare } from "mare-animations";\n\nconst mare = new Mare("#hero", ${body});`
+  return `import { Mare } from "@plovatto/mare-animations";\n\nconst mare = new Mare("#hero", ${body});`
 }
 
 function sync(): void {

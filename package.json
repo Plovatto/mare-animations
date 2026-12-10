@@ -1,7 +1,7 @@
 {
-  "name": "mare-animations",
+  "name": "@plovatto/mare-animations",
   "version": "1.0.0",
-  "description": "Elegant animated WebGL backgrounds: silk, mesh gradient, aurora, liquid metal, flowing lines and lava blobs. Zero dependencies.",
+  "description": "Animated WebGL backgrounds: silk, mesh gradient, aurora, liquid metal, flowing lines, lava blobs, waves, dunes, flow fields and ribbons. Zero dependencies.",
   "type": "module",
   "license": "MIT",
   "author": "Pandora Becker Lovatto",
@@ -19,7 +19,9 @@
     "mesh-gradient",
     "aurora",
     "web-component",
-    "react"
+    "react",
+    "background",
+    "animation"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -44,7 +46,6 @@
   "files": [
     "dist",
     "README.md",
-    "README.pt-BR.md",
     "LICENSE"
   ],
   "scripts": {
@@ -60,10 +61,15 @@
     "format:check": "prettier --check .",
     "check:dead": "knip",
     "check:dupes": "jscpd",
-    "check:arch": "depcruise src demo test --config .dependency-cruiser.cjs"
+    "check:arch": "depcruise src demo test --config .dependency-cruiser.cjs",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=19"
   },
   "peerDependenciesMeta": {
     "react": {
