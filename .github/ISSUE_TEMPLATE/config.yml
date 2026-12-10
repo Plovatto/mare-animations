@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Plovatto/mare-animations/security/advisories/new
+    about: Report security issues privately, never in a public issue.
+  - name: Try the live demo
+    url: https://plovatto.github.io/mare-animations/
+    about: Check whether the problem still happens in the published playground.

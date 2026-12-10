@@ -1,0 +1,11 @@
+{
+  "path": ["src", "demo", "test"],
+  "format": ["typescript", "javascript", "css"],
+  "minLines": 6,
+  "minTokens": 50,
+  "threshold": 0,
+  "exitCode": 1,
+  "reporters": ["console"],
+  "ignore": ["**/node_modules/**", "**/dist/**", "**/dist-demo/**", "**/coverage/**", "**/*.json"],
+  "gitignore": true
+}

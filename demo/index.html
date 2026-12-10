@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Maré: elegant animated WebGL backgrounds with silk, mesh, aurora, liquid, lines and blobs. Zero dependencies."
+    />
+    <title>Maré · animated WebGL backgrounds</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="stage" class="stage"></div>
+
+    <header class="topbar">
+      <a class="brand" href="https://github.com/Plovatto/mare-animations">Maré</a>
+      <nav class="topbar-actions">
+        <a class="link" href="https://github.com/Plovatto/mare-animations" data-i18n="github"
+          >GitHub</a
+        >
+        <button class="pill" id="lang" type="button" aria-label="Language">PT</button>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <h1 class="title" data-i18n="title">Motion that feels like silk.</h1>
+      <p class="lede" data-i18n="lede">
+        Six living surfaces, a dozen presets and every motion under your control. One import, one
+        line.
+      </p>
+      <div class="hero-actions">
+        <button class="button primary" id="pulse" type="button" data-i18n="pulse">Pulse</button>
+        <button class="button" id="cycle" type="button" data-i18n="cycle">Tour presets</button>
+        <button class="button" id="play" type="button" data-i18n="pause">Pause</button>
+      </div>
+      <p class="hint" data-i18n="hint">Move the cursor and click anywhere to make ripples.</p>
+    </main>
+
+    <aside class="panel" id="panel" aria-label="Controls">
+      <div class="panel-head">
+        <span class="panel-title" data-i18n="studio">Studio</span>
+        <button
+          class="icon-button"
+          id="collapse"
+          type="button"
+          aria-expanded="true"
+          aria-controls="panel-body"
+        >
+          <span aria-hidden="true">–</span>
+        </button>
+      </div>
+      <div class="panel-body" id="panel-body">
+        <section class="group">
+          <h2 class="group-title" data-i18n="presets">Presets</h2>
+          <div class="chips" id="presets"></div>
+        </section>
+        <section class="group">
+          <h2 class="group-title" data-i18n="effect">Effect</h2>
+          <div class="segmented" id="styles"></div>
+        </section>
+        <section class="group">
+          <h2 class="group-title" data-i18n="colors">Colors</h2>
+          <div class="swatches" id="swatches"></div>
+          <div class="row">
+            <button class="button small" id="random" type="button" data-i18n="random">
+              Random palette
+            </button>
+            <select class="select" id="harmony" aria-label="Harmony"></select>
+          </div>
+        </section>
+        <div id="sliders"></div>
+        <section class="group">
+          <h2 class="group-title" data-i18n="pointer">Pointer</h2>
+          <div class="segmented" id="pointer-modes"></div>
+        </section>
+        <section class="group">
+          <div class="code-head">
+            <h2 class="group-title" data-i18n="code">Code</h2>
+            <div class="row">
+              <button class="button small" id="snapshot" type="button" data-i18n="snapshot">
+                PNG
+              </button>
+              <button class="button small" id="copy" type="button" data-i18n="copy">Copy</button>
+            </div>
+          </div>
+          <pre class="code"><code id="code"></code></pre>
+        </section>
+      </div>
+    </aside>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
